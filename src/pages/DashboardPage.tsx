@@ -29,6 +29,7 @@ import {
   getMonthlySeries,
 } from '../utils/calculations';
 import { CATEGORY_COLORS, EXPENSE_CATEGORIES } from '../types/finance';
+import heroFinanceImg from '../assets/images/hero_finance_abstract_1797417297356.jpg';
 
 export function DashboardPage() {
   const {
@@ -134,7 +135,7 @@ export function DashboardPage() {
           {/* Visual Accent Artwork */}
           <div className="lg:col-span-5 relative min-h-[160px] lg:min-h-[210px] bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700">
             <img
-              src="/src/assets/images/hero_finance_abstract_1797417297356.jpg"
+              src={heroFinanceImg}
               alt="Abstract financial growth visual"
               referrerPolicy="no-referrer"
               className="absolute inset-0 w-full h-full object-cover opacity-90"

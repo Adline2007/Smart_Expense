@@ -65,13 +65,17 @@ function loadFromStorage<T>(key: string, fallback: T): T {
 
 export function FinanceProvider({ children }: { children: React.ReactNode }) {
   const [transactions, setTransactions] = useState<Transaction[]>(() => {
-    const initialized = localStorage.getItem(STORAGE_KEYS.INITIALIZED);
-    if (!initialized) {
-      localStorage.setItem(STORAGE_KEYS.INITIALIZED, 'true');
-      localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(SAMPLE_TRANSACTIONS));
+    try {
+      const initialized = localStorage.getItem(STORAGE_KEYS.INITIALIZED);
+      if (!initialized) {
+        localStorage.setItem(STORAGE_KEYS.INITIALIZED, 'true');
+        localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(SAMPLE_TRANSACTIONS));
+        return SAMPLE_TRANSACTIONS;
+      }
+      return loadFromStorage<Transaction[]>(STORAGE_KEYS.TRANSACTIONS, SAMPLE_TRANSACTIONS);
+    } catch {
       return SAMPLE_TRANSACTIONS;
     }
-    return loadFromStorage<Transaction[]>(STORAGE_KEYS.TRANSACTIONS, SAMPLE_TRANSACTIONS);
   });
 
   const [budgetConfig, setBudgetConfig] = useState<BudgetConfig>(() => {

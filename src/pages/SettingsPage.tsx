@@ -10,6 +10,7 @@ import { useFinance } from '../context/FinanceContext';
 import { CURRENCY_OPTIONS, CurrencyCode } from '../types/finance';
 import { exportTransactionsToCSV } from '../utils/calculations';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import avatarProfileImg from '../assets/images/avatar_user_profile_1797417298267.jpg';
 
 export function SettingsPage() {
   const {
@@ -91,7 +92,7 @@ export function SettingsPage() {
         <div className="flex items-center gap-4 pb-5 border-b border-slate-100">
           <div className="w-14 h-14 rounded-full overflow-hidden border border-slate-200 bg-slate-100 shrink-0">
             <img
-              src="/src/assets/images/avatar_user_profile_1797417298267.jpg"
+              src={avatarProfileImg}
               alt={settings.userName}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"

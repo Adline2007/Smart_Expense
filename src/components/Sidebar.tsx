@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useFinance } from '../context/FinanceContext';
 import { NavSection } from '../types/finance';
+import avatarProfileImg from '../assets/images/avatar_user_profile_1797417298267.jpg';
 
 const NAV_ITEMS: { id: NavSection; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -106,7 +107,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
         >
           <div className="w-9 h-9 rounded-full overflow-hidden bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center shrink-0 border border-slate-200">
             <img
-              src="/src/assets/images/avatar_user_profile_1797417298267.jpg"
+              src={avatarProfileImg}
               alt={settings.userName}
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
