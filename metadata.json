@@ -1,0 +1,6 @@
+{
+  "name": "Smart Expense & Budget Tracker",
+  "description": "Manage daily income, expenses, savings, monthly budgets, and financial analytics in a clean personal finance workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
